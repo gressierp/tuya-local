@@ -1,0 +1,142 @@
+name: Klarstein Studio Light Fire Smart
+products:
+  - id: xqkegmn8nkzkgs5p
+    manufacturer: Klarstein
+    model: Studio Light & Fire
+entities:
+  - entity: climate
+    dps:
+      - id: 1
+        type: boolean
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+        name: hvac_mode
+      - id: 2
+        type: integer
+        range:
+          min: 18
+          max: 35
+        unit: C
+        name: temperature
+        optional: true
+      - id: 3
+        type: integer
+        name: current_temperature
+      - id: 5
+        type: string
+        name: fan_mode
+        mapping:
+          - dps_val: "1"
+            value: low
+          - dps_val: "2"
+            value: high
+          - dps_val: "0"
+            value: "off"
+      - id: 19
+        type: string
+        name: temperature_unit
+        mapping:
+          - dps_val: c
+            value: C
+          - dps_val: f
+            value: F
+  - entity: light
+    category: config
+    translation_key: flame
+    dps:
+      - id: 10
+        type: boolean
+        name: switch
+      - id: 101
+        type: integer
+        name: brightness
+        range:
+          min: 1
+          max: 5
+      - id: 4
+        type: string
+        name: effect
+        mapping:
+          - dps_val: "1"
+            value: "C1"
+          - dps_val: "2"
+            value: "C2"
+          - dps_val: "3"
+            value: "C3"
+          - dps_val: "4"
+            value: "C4"
+          - dps_val: "5"
+            value: "C5"
+          - dps_val: "6"
+            value: "C6"
+          - dps_val: "7"
+            value: "C7"
+  - entity: select
+    translation_key: timer
+    class: duration
+    category: config
+    dps:
+      - id: 11
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: cancel
+          - dps_val: "1"
+            value: "1h"
+          - dps_val: "2"
+            value: "2h"
+          - dps_val: "3"
+            value: "3h"
+          - dps_val: "4"
+            value: "4h"
+          - dps_val: "5"
+            value: "5h"
+          - dps_val: "6"
+            value: "6h"
+          - dps_val: "7"
+            value: "7h"
+          - dps_val: "8"
+            value: "8h"
+          - dps_val: "9"
+            value: "9h"
+  - entity: sensor
+    category: diagnostic
+    class: duration
+    translation_key: time_remaining
+    dps:
+      - id: 12
+        type: integer
+        name: sensor
+        unit: min
+  - entity: select
+    category: config
+    translation_key: ambient_light
+    dps:
+      - id: 102
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: cancel
+          - dps_val: "1"
+            value: "red"
+          - dps_val: "2"
+            value: "green"
+          - dps_val: "3"
+            value: "blue"
+          - dps_val: "4"
+            value: "purple"
+          - dps_val: "5"
+            value: "red green"
+          - dps_val: "6"
+            value: "blue green"
+          - dps_val: "7"
+            value: "purple green"
+          - dps_val: "8"
+            value: "red orange"
+          - dps_val: "9"
+            value: "green blue"
